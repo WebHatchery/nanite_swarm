@@ -1,0 +1,6 @@
+{
+  "schema_version": 1,
+  "endpoint": "https://webhatchery.au/game_analytics/api/v1/events",
+  "game": "nanite_swarm",
+  "write_key": "hs-4d834c1faf2b070c8a1b96212a7216689a01c08d3c60c8b2"
+}

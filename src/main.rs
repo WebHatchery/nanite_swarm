@@ -179,9 +179,26 @@ async fn main() {
         return;
     }
 
+    let mut analytics = macroquad_toolkit::analytics::GameAnalytics::start(
+        include_str!(concat!(env!("CARGO_MANIFEST_DIR"), "/analytics.json")),
+        env!("CARGO_PKG_VERSION"),
+        true,
+        option_env!("WEBHATCHERY_ANALYTICS_SOURCE"),
+    )
+    .await;
+
     loop {
         game.update();
         macroquad_toolkit::ui::end_frame_neighbours();
+        analytics.update(
+            matches!(
+                game.phase,
+                GamePhase::Playing
+                    | GamePhase::Research
+                    | GamePhase::SeedShip
+                    | GamePhase::Interplanetary
+            ) && !game.session.campaign.current().paused,
+        );
         next_frame().await;
     }
 }
