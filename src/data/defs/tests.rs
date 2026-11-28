@@ -22,41 +22,27 @@ fn sample_data() -> GameData {
     let research_json = r#"{"starting_unlocked": ["core"], "nodes": [
         {"id": "core", "name": "Core", "description": "d", "data_cost": 0.0, "prerequisites": [], "position": [0.0, 0.0]}
     ]}"#;
-    GameData::from_json_strings(
-        buildings_json,
-        terrain_json,
-        research_json,
-        seed_ship_json,
-        planets_json,
-        tutorial_json,
-        directives_json,
-        achievements_json,
-        core_stages_json,
-    )
+    use macroquad_toolkit::data_loader::load_embedded_json_labeled as parse;
+    GameData::from_files(DefinitionFiles {
+        buildings: parse("buildings", buildings_json).unwrap(),
+        terrain: parse("terrain", terrain_json).unwrap(),
+        research: parse("research", research_json).unwrap(),
+        seed_ship: parse("seed_ship", seed_ship_json).unwrap(),
+        planets: parse("planets", planets_json).unwrap(),
+        tutorial: parse("tutorial", tutorial_json).unwrap(),
+        directives: parse("directives", directives_json).unwrap(),
+        achievements: parse("achievements", achievements_json).unwrap(),
+        core_stages: parse("core_stages", core_stages_json).unwrap(),
+    })
 }
 
 #[test]
-fn from_json_strings_indexes_buildings_and_terrain_by_id() {
+fn loaded_definitions_index_buildings_and_terrain_by_id() {
     let data = sample_data();
     assert_eq!(data.building("core").name, "Core");
     assert_eq!(data.terrain("empty").name, "Ground");
     assert_eq!(data.buildings.len(), 1);
     assert_eq!(data.terrain.len(), 1);
-}
-
-#[test]
-fn from_json_strings_falls_back_to_empty_on_malformed_json() {
-    let data = GameData::from_json_strings(
-        "not json", "not json", "not json", "not json", "not json", "not json", "not json",
-        "not json", "not json",
-    );
-    assert!(data.buildings.is_empty());
-    assert!(data.terrain.is_empty());
-    // Research falls back to a minimal starting set rather than an empty tree.
-    assert_eq!(
-        data.research.starting_unlocked,
-        vec!["core", "basic_mining"]
-    );
 }
 
 #[test]

@@ -24,13 +24,11 @@ static STRINGS: OnceLock<PlayerStrings> = OnceLock::new();
 
 pub fn player_strings() -> &'static PlayerStrings {
     STRINGS.get_or_init(|| {
-        let json = macroquad_toolkit::data_loader::load_text_with_fallback_sync(
+        macroquad_toolkit::data_loader::load_json_with_fallback_sync(
             "assets/strings.json",
             &[PathBuf::from("assets/strings.json")],
             macroquad_toolkit::include_json_str!("../../assets/strings.json"),
         )
-        .expect("player strings data source");
-        macroquad_toolkit::data_loader::load_embedded_json(&json)
-            .expect("assets/strings.json is valid")
+        .unwrap_or_else(|error| panic!("player strings load failed: {error}"))
     })
 }

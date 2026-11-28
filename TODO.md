@@ -29,9 +29,9 @@ local builds and agent-driven input; investigation items are not confirmed bugs.
   retain consequential events/history, and avoid repeating the opening lesson on worlds whose rules
   cannot satisfy it.
 
-- [ ] **P2 — Use labelled typed JSON loading.** Replace load-text-then-unlabelled parsing in
-  `src/data/defs.rs` and `src/data/strings.rs`; preserve source paths on errors and extend
-  `PlayerStrings` to settings/HUD/feedback.
+- [ ] **P2 — Externalize remaining player text.** Extend `PlayerStrings` to cover settings,
+  HUD, and feedback. Definition and player-string JSON now load as typed data with source-labelled
+  errors; offer a recoverable startup error instead of a panic if an asset cannot be loaded.
 
 - [ ] **P2 — Finish data/engine and renderer/action boundaries.** Move research-node construction
   out of data schemas, and have planetary/settings renderers return intents to the dispatcher rather
@@ -43,5 +43,5 @@ local builds and agent-driven input; investigation items are not confirmed bugs.
 
 - [ ] **P2 — Verify a complete multi-world campaign locally.** Use agent-driven input for bootstrap,
   research, ship construction, departure, freight, hostile arrival, completion, and save/reload.
-  Check dense/large-number states, compact canvases, overlay cancellation, and resize picking; fix
+  Check dense/large-number states, overlay cancellation, and picking at 1920x1080; fix
   reproduced defects and replace matching captures.
