@@ -158,7 +158,7 @@ impl Game {
 }
 
 fn window_conf() -> Conf {
-    capture::capture_window_conf("NANITE_SWARM", "Nanite Swarm", 1280, 720)
+    capture::capture_window_conf("NANITE_SWARM", "Nanite Swarm", 1920, 1080)
 }
 
 #[macroquad::main(window_conf)]
