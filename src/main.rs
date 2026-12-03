@@ -14,7 +14,6 @@ mod audio;
 mod capture_scenes;
 mod data;
 mod directives;
-mod display;
 mod engine;
 mod game_data_validation;
 pub mod release;
@@ -43,7 +42,6 @@ pub enum GamePhase {
     SeedShip,
     Interplanetary,
     Records,
-    Settings,
     /// A ship is on its way. The world is not being simulated while it plays.
     Launch,
     /// The system is spent. Reachable once and then only by choice.
@@ -57,7 +55,6 @@ pub struct Game {
     research_tree: ResearchTree,
     research_state: ResearchState,
     settings: GameSettings,
-    settings_tab: screens::SettingsTab,
     audio_mix: state::AudioMix,
     audio: audio::GameAudio,
     debug_overlay: DebugOverlay,
@@ -119,13 +116,25 @@ impl Game {
             .unwrap_or_else(|error| panic!("game data validation failed: {error}"));
 
         let data = GameDataContext::new(game_data);
-        let mut settings = GameSettings::load(GAME_NAME);
-        settings.sanitize();
+        let settings = macroquad_toolkit::menu::install(
+            GAME_NAME,
+            macroquad_toolkit::settings::SettingsFeatures {
+                audio: true,
+                fullscreen: true,
+                text_scale: true,
+                show_fps: true,
+                effects: true,
+                default_speed: true,
+                ..Default::default()
+            },
+        );
         if capture::capture_requested("NANITE_SWARM") {
-            settings.fullscreen = false;
-        } else {
-            display::apply_display_settings(&settings, None);
+            set_fullscreen(false);
         }
+        macroquad_toolkit::menu::set_pause_actions(&[macroquad_toolkit::menu::PauseAction {
+            id: "save",
+            label: "Save Campaign",
+        }]);
 
         let session = GameSession::new(config.clone(), data, 42);
         let textures = GameTextures::load(session.data.data()).await;
@@ -139,7 +148,6 @@ impl Game {
             research_tree,
             research_state,
             settings,
-            settings_tab: screens::SettingsTab::Display,
             audio_mix: state::AudioMix::default(),
             audio,
             debug_overlay: DebugOverlay::new(),
@@ -170,11 +178,7 @@ async fn main() {
     if let Some(configs) = capture::CaptureConfig::all_from_env("NANITE_SWARM") {
         for config in configs {
             game.begin_capture_scene(&config.scene);
-            capture::run_capture_once(&config, |_dt| {
-                game.update();
-                macroquad_toolkit::ui::end_frame_neighbours();
-            })
-            .await;
+            capture::run_capture_once(&config, |_dt| frame(&mut game)).await;
         }
         return;
     }
@@ -188,17 +192,34 @@ async fn main() {
     .await;
 
     loop {
-        game.update();
-        macroquad_toolkit::ui::end_frame_neighbours();
+        frame(&mut game);
         analytics.update(
-            matches!(
-                game.phase,
-                GamePhase::Playing
-                    | GamePhase::Research
-                    | GamePhase::SeedShip
-                    | GamePhase::Interplanetary
-            ) && !game.session.campaign.current().paused,
+            !macroquad_toolkit::menu::is_open()
+                && matches!(
+                    game.phase,
+                    GamePhase::Playing
+                        | GamePhase::Research
+                        | GamePhase::SeedShip
+                        | GamePhase::Interplanetary
+                )
+                && !game.session.campaign.current().paused,
         );
         next_frame().await;
+    }
+}
+
+/// One frame of the game under the shared menu.
+fn frame(game: &mut Game) {
+    macroquad_toolkit::menu::set_in_game(!matches!(
+        game.phase,
+        GamePhase::MainMenu | GamePhase::CampaignComplete
+    ));
+    if macroquad_toolkit::menu::begin_frame() {
+        game.update();
+        macroquad_toolkit::ui::end_frame_neighbours();
+        macroquad_toolkit::menu::end_frame();
+    }
+    while let Some(event) = macroquad_toolkit::menu::take_event() {
+        game.handle_menu(event);
     }
 }

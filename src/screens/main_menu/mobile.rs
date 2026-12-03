@@ -196,7 +196,6 @@ fn buttons(
             MenuAction::Delete,
         ));
     }
-    #[cfg(not(target_arch = "wasm32"))]
     buttons.push((strings.quit.clone(), MenuAction::Quit));
     buttons
 }

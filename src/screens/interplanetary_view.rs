@@ -368,7 +368,7 @@ pub fn render_interplanetary_view(
         Colors::TEXT_DIM,
     );
 
-    if is_key_pressed(KeyCode::Escape) {
+    if macroquad_toolkit::menu::take_escape() {
         return InterplanetaryAction::Close;
     }
 

@@ -126,7 +126,7 @@ pub fn render_records_view(
 
     draw_records_footer(screen_w, screen_h);
 
-    if is_key_pressed(KeyCode::Escape) || is_key_pressed(KeyCode::A) {
+    if macroquad_toolkit::menu::take_escape() || is_key_pressed(KeyCode::A) {
         return RecordsAction::Close;
     }
 

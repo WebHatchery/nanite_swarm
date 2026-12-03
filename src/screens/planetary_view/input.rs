@@ -183,7 +183,7 @@ pub(super) fn handle_input(
             state.route_path_blocked_at = None;
         }
         // Right click or Escape puts the wrecking ball down.
-        if is_mouse_button_pressed(MouseButton::Right) || is_key_pressed(KeyCode::Escape) {
+        if is_mouse_button_pressed(MouseButton::Right) || macroquad_toolkit::menu::take_escape() {
             state.cancel_interaction_modes();
             return PlanetaryAction::None;
         }
@@ -320,11 +320,21 @@ pub(super) fn handle_input(
         }
     }
 
-    // Navigation keys
-    if is_key_pressed(KeyCode::Escape) {
+    // Escape disarms a pending map action; with nothing armed it is left
+    // for the shared menu.
+    let armed = state.selected_building.is_some()
+        || state.selected_tile.is_some()
+        || state.demolish_mode
+        || state.relocation_source.is_some()
+        || state.box_select_mode
+        || state.purge_armed.is_some()
+        || state.bulk_purge_armed;
+    if armed && macroquad_toolkit::menu::take_escape() {
         state.cancel_interaction_modes();
-        return PlanetaryAction::OpenMenu;
+        return PlanetaryAction::None;
     }
+
+    // Navigation keys
     if is_key_pressed(KeyCode::R) {
         return PlanetaryAction::OpenResearch;
     }

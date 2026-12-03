@@ -19,7 +19,6 @@ pub enum MenuAction {
     CycleSlot,
     Delete,
     Settings,
-    #[cfg(not(target_arch = "wasm32"))]
     Quit,
 }
 
@@ -172,7 +171,6 @@ pub fn render_main_menu(
     if has_save {
         buttons.push((delete_slot_label(strings, delete_armed), MenuAction::Delete));
     }
-    #[cfg(not(target_arch = "wasm32"))]
     buttons.push((strings.quit.clone(), MenuAction::Quit));
 
     let panel_w = 320.0;

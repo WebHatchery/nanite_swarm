@@ -36,15 +36,12 @@ impl Game {
                 ));
             }
             "settings" | "desktop_settings_short" | "mobile_settings_narrow" => {
-                self.phase = GamePhase::Settings;
-                self.settings_tab = crate::screens::SettingsTab::Display;
+                self.phase = GamePhase::MainMenu;
+                macroquad_toolkit::menu::open_settings();
             }
-            "settings_audio"
-            | "mobile_settings_audio"
-            | "mobile_settings_audio_narrow"
-            | "desktop_settings_audio_short" => {
-                self.phase = GamePhase::Settings;
-                self.settings_tab = crate::screens::SettingsTab::Audio;
+            "pause" => {
+                self.phase = GamePhase::Playing;
+                macroquad_toolkit::menu::open();
             }
             _ => return false,
         }

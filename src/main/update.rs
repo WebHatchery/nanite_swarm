@@ -23,6 +23,20 @@ impl Game {
         self.research_state.is_unlocked("mass_driver")
     }
 
+    /// React to the shared Escape menu.
+    pub fn handle_menu(&mut self, event: macroquad_toolkit::menu::MenuEvent) {
+        use macroquad_toolkit::menu::MenuEvent;
+        match event {
+            MenuEvent::SettingsApplied(settings) => self.settings = settings,
+            MenuEvent::ExitToMenu => {
+                self.save_campaign();
+                self.phase = GamePhase::MainMenu;
+            }
+            MenuEvent::Action("save") => self.save_campaign(),
+            MenuEvent::Action(_) => {}
+        }
+    }
+
     /// Run one application frame and dispatch input to the active screen.
     pub fn update(&mut self) {
         self.debug_overlay.record_frame(get_frame_time());
@@ -31,7 +45,6 @@ impl Game {
 
         match self.phase {
             GamePhase::MainMenu => self.update_main_menu(),
-            GamePhase::Settings => self.update_settings(),
             GamePhase::Playing => self.update_playing(),
             GamePhase::Research => self.update_research_screen(),
             GamePhase::SeedShip => self.update_seed_ship_screen(),
@@ -128,6 +141,7 @@ impl Game {
         if self.settings.default_speed != index {
             self.settings.default_speed = index;
             let _ = self.settings.save(GAME_NAME);
+            macroquad_toolkit::menu::replace_settings(self.settings.clone());
         }
     }
 

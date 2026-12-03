@@ -5,12 +5,12 @@ use macroquad_toolkit::ui::ScrollArea;
 
 use crate::screens::{
     render_campaign_complete_view, render_launch_view, render_main_menu, render_planetary_view,
-    render_records_view, render_research_view, render_seed_ship_view, render_settings_menu,
-    CampaignCompleteAction, LaunchAction, MenuAction, PlanetaryAction, RecordsAction,
-    ResearchAction, ResearchViewContext, SeedShipAction, SettingsAction,
+    render_records_view, render_research_view, render_seed_ship_view, CampaignCompleteAction,
+    LaunchAction, MenuAction, PlanetaryAction, RecordsAction, ResearchAction, ResearchViewContext,
+    SeedShipAction,
 };
-use crate::state::{self, GAME_NAME};
-use crate::{display, save_path, slot_name, Game, GamePhase};
+use crate::state;
+use crate::{save_path, slot_name, Game, GamePhase};
 
 impl Game {
     pub(super) fn update_main_menu(&mut self) {
@@ -62,31 +62,12 @@ impl Game {
                     ));
                 }
             }
-            MenuAction::Settings => self.phase = GamePhase::Settings,
-            #[cfg(not(target_arch = "wasm32"))]
+            MenuAction::Settings => macroquad_toolkit::menu::open_settings(),
             MenuAction::Quit => {
                 self.save_campaign();
-                macroquad::miniquad::window::quit();
+                macroquad_toolkit::menu::quit_game();
             }
             MenuAction::None => {}
-        }
-    }
-
-    pub(super) fn update_settings(&mut self) {
-        let before = self.settings.clone();
-        let action = render_settings_menu(&mut self.settings, &mut self.settings_tab);
-        if self.settings != before {
-            self.settings.sanitize();
-            display::apply_display_settings(&self.settings, Some(&before));
-            let _ = self.settings.save(GAME_NAME);
-        }
-        match action {
-            SettingsAction::Back => self.phase = GamePhase::MainMenu,
-            SettingsAction::PreviewAudio => self
-                .campaign
-                .current_mut()
-                .emit_audio(state::AudioEvent::UiConfirm),
-            SettingsAction::None => {}
         }
     }
 
@@ -103,13 +84,7 @@ impl Game {
             PlanetaryAction::OpenInterplanetary => self.open_screen(GamePhase::Interplanetary),
             PlanetaryAction::OpenRecords => self.open_screen(GamePhase::Records),
             PlanetaryAction::RetrySave => self.save_campaign(),
-            PlanetaryAction::OpenMenu => {
-                self.campaign
-                    .current_mut()
-                    .emit_audio(state::AudioEvent::UiBack);
-                self.save_campaign();
-                self.phase = GamePhase::MainMenu;
-            }
+            PlanetaryAction::OpenMenu => macroquad_toolkit::menu::open(),
             PlanetaryAction::None => {}
         }
     }

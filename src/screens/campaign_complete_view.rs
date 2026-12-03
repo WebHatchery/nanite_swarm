@@ -169,7 +169,7 @@ pub fn render_campaign_complete_view(campaign: &Campaign) -> CampaignCompleteAct
         action = CampaignCompleteAction::Close;
     }
 
-    if is_key_pressed(KeyCode::Escape) {
+    if macroquad_toolkit::menu::take_escape() {
         action = CampaignCompleteAction::KeepGoing;
     }
 

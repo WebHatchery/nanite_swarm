@@ -10,7 +10,6 @@ mod planetary_view;
 mod records_view;
 mod research_view;
 mod seed_ship_view;
-mod settings_menu;
 mod toasts;
 
 pub use campaign_complete_view::*;
@@ -21,5 +20,4 @@ pub use planetary_view::*;
 pub use records_view::*;
 pub use research_view::*;
 pub use seed_ship_view::*;
-pub use settings_menu::*;
 pub use toasts::*;

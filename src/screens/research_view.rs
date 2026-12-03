@@ -301,7 +301,7 @@ pub fn render_research_view(context: ResearchViewContext<'_>) -> ResearchAction 
     );
 
     // Handle input
-    if is_key_pressed(KeyCode::Escape) {
+    if macroquad_toolkit::menu::take_escape() {
         return ResearchAction::Close;
     }
 

@@ -14,7 +14,6 @@ impl Game {
         self.menu_notice = None;
         self.launch = None;
         self.research_state = engine::ResearchState::from_data(self.data.data());
-        self.settings_tab = crate::screens::SettingsTab::Display;
         self.research_return_phase = GamePhase::Playing;
         self.capture_still = true;
         // Scene-specific view state starts from the same quiet map as well.

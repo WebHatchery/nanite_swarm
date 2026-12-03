@@ -183,7 +183,7 @@ fn draw_compact(
     }
     scroll.draw_scrollbar(geometry.view, geometry.content_h);
 
-    if is_key_pressed(KeyCode::Escape) {
+    if macroquad_toolkit::menu::take_escape() {
         action = SeedShipAction::Close;
     }
     if geometry.content_h > geometry.view.h && !fixed_footer {
