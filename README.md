@@ -297,7 +297,7 @@ Keyboard shortcuts are optional:
 - H: harvest terrain.
 - R: research view.
 - M: interplanetary map.
-- Esc: main menu.
+- Esc: cancel the armed map action or close a screen; otherwise open the menu (Resume, Settings, Save Campaign, Exit to Menu, Exit Game).
 - F1: help overlay.
 
 ## Current Scope
