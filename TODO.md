@@ -18,11 +18,13 @@ without hover. Reflow before shrinking anything. Leave options alone.
 ### P1
 
 - [ ] **Surface and bootstrap** (`src/screens/planetary_view.rs`, `src/screens/planetary_view/hud.rs`, `src/screens/planetary_view/hud/top_bar.rs`, `src/screens/planetary_view/hud/top_bar/resource_cards.rs`, `src/screens/planetary_view/hud/build_palette.rs`).
-  Implement the active-world and touch-control requirements together. Replace twin
+  Replace twin
   permanent rails and resource plates with a bottleneck strip and one open
-  palette. Defer stable rates to INFO. Keep selected terrain, food or power
+  palette. Defer stable rates to INFO. Keep selected building or terrain, food or power
   deficit, cost and Build or Cancel clear. Verify compact arrival and map taps
-  after closing.
+  after closing. Reserve input space only for drawn overlays. Reflow INFO and
+  both rails with readable action labels, matching hit bounds, the next action,
+  production deficits and a visible return route.
 
 - [ ] **Factory decks** (`src/screens/planetary_view/factory_deck.rs`, `src/screens/planetary_view/hud/inspector_panel.rs`, `src/screens/planetary_view/hud/power_ops_panel.rs`, `src/screens/planetary_view/hud/inspector_panel/recipe_flow.rs`).
   Drop repeated deck banners and graph frames. Keep depth and interrupted flow on
@@ -30,10 +32,11 @@ without hover. Reflow before shrinking anything. Leave options alone.
   controls. Check congestion, collapse and hostile-world recovery.
 
 - [ ] **Research and Seed Ship** (`src/screens/research_view.rs`, `src/screens/research_view/compact/node_info.rs`, `src/screens/seed_ship_view.rs`).
-  Use the existing progression task as acceptance criteria. Remove duplicate
+  Remove duplicate
   sidebar boxes and defer completed node prose. Pair the next cost and
   prerequisites or missing components with research or departure. Test locked
-  branch and ready ship.
+  branch and ready ship. Hand completed ships into travel and preserve hostile-world
+  power routes and arrival guidance.
 
 - [ ] **Solar map and shipping** (`src/screens/interplanetary_view/solar_map.rs`, `src/screens/interplanetary_view/planet_panel.rs`, `src/screens/interplanetary_view/shipping_panel.rs`, `src/screens/interplanetary_view/shipping_panel/order_editor.rs`, `src/screens/launch_view.rs`).
   Keep Worlds and Shipping separate. Strip idle telemetry borders and close
@@ -48,26 +51,11 @@ without hover. Reflow before shrinking anything. Leave options alone.
   Keep New or Continue, active instruction or final colony choice prominent in its
   phase. Test backup recovery and campaign completion.
 
+## Other project tasks
+
 Reviewed 2026-11-16 against the current source and project plans. Agent-only work,
 ordered by priority: P1 fixes/reliability, then P2 improvements. Verification uses
 local builds and agent-driven input; investigation items are not confirmed bugs.
-
-- [ ] **P1 — Give the active world and bootstrap decision usable space.** Rework
-  `src/screens/planetary_view.rs` and its HUD around the selected building/terrain, food or power
-  bottleneck, next required action, and explicit Build/Cancel state. Reserve map input space only
-  for overlays actually drawn.
-
-- [ ] **P1 — Restore legible resource and touch controls.** Reflow compact top/bottom rails and INFO
-  instead of uniformly shrinking them. Keep costs, production deficits, return routes, and visible
-  control labels complete with matching hit bounds.
-
-- [ ] **P1 — Focus research and Seed Ship progression.** Keep the next node's prerequisites/cost and
-  the active ship's missing components visible, bound long explanations, and hand completed ships
-  into the travel flow. Preserve the existing hostile-world power routes and arrival guidance.
-
-- [ ] **P1 — Separate travel decisions from freight editing.** Recompose Solar System world/launch
-  views so destination, departure cost, cargo constraints, and confirmation can be inspected
-  together; retain the existing compact Worlds/Shipping separation.
 
 - [ ] **P1 — Finish save/settings and completion recovery.** Keep New/Continue primary, isolate save
   deletion behind confirmation, reflow settings labels and directional speed steppers, and
