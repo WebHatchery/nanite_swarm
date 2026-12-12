@@ -94,10 +94,28 @@ local builds and agent-driven input; investigation items are not confirmed bugs.
   Check dense/large-number states, overlay cancellation, and picking at 1920x1080; fix
   reproduced defects and replace matching captures.
 
-## Desktop resolution
+## Desktop resolution and shared Settings
 
-- [ ] **P2 - Verify and fix the actual 1920x1080 client area.** Check the default
-  window with a fresh profile and no size overrides. The reference is 1280x720. Check for a capture override before changing startup behavior.
-  Correct any mismatch while preserving saved choices and smaller viewports.
-  Repeat the hidden capture for `settings` at 1920x1080, confirm the PNG
-  dimensions and check Settings, gameplay layout and pointer alignment.
+Verified 2026-12-12:
+
+- [x] `window_conf` requests a 1920x1080 window. Toolkit defaults to windowed
+  mode and this game exposes its persisted Fullscreen toggle; capture-only
+  setup does not change the saved preference.
+- [x] The Settings page is the toolkit full-window page. Native fullscreen
+  captures at 1920x1080 reviewed the title, Settings, pause menu, and gameplay.
+- [x] Compact desktop captures exercised title, Settings, and gameplay with a
+  Win32-reported 1280x720 client. The gameplay PNG measured 1280x720; the title
+  compact title and Settings PNGs measured 1264x681. Keep that capture caveat.
+- [x] Pointer/layout source review: map layout uses `screen_width()` and
+  `screen_height()`, while mouse picking reads `mouse_position()` and passes
+  those same screen-space coordinates through the matching `HudMetrics` /
+  `screen_to_grid` transform. No live pointer-click test was performed.
+- [x] The shared toolkit state/tests preserve the title or pause return context
+  when Settings is closed; Nanite Swarm uses the shared page on both routes.
+
+Host limitation: a hidden windowed request for a 1920x1080 client was clamped by
+Windows to 1904x1022 after three frames (the available 1920x1032 work area cannot
+fit the decorated window). The game's default request is correct, but an actual
+windowed 1920x1080 client could not be verified here. Do not force fullscreen,
+oversize the window, or change desktop settings to work around this; recheck
+where a larger work area is available.

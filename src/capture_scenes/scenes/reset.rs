@@ -4,6 +4,8 @@ use crate::{engine, state, Game, GamePhase};
 
 impl Game {
     pub(super) fn reset_capture_scene(&mut self) {
+        // Reset the shared menu too, so it cannot cover the next captured scene.
+        macroquad_toolkit::menu::close();
         // A manifest is captured in one process, so start every image from the
         // same pristine campaign. Scene staging is allowed to build on that
         // campaign, but travel, research, and launch state must not cross the
