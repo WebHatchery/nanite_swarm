@@ -1,5 +1,53 @@
 # Nanite Swarm TODO
 
+## UI Simplification
+
+Use Carriage Run’s Routes screen as a composition reference. Give the current
+choice room, show one selection in depth and leave the artwork exposed.
+On dense views aim to cut roughly half the default facts and seven in ten
+ornaments. Make lighter cuts on sparse views. Preserve the art, palette,
+type, atmosphere, focus cues, danger signals and control sizes.
+
+These are design findings from source and selected snapshots in
+`docs/verification/`. Treat fit and input risks as checks pending live
+reproduction. For each task compare before and after at desktop and minimum
+size, including the embedded browser canvas. Try long translated labels and
+enlarged text. Verify selection, disclosure, dismissal and recovery by touch
+without hover. Reflow before shrinking anything. Leave options alone.
+
+### P1
+
+- [ ] **Surface and bootstrap** (`src/screens/planetary_view.rs`, `src/screens/planetary_view/hud.rs`, `src/screens/planetary_view/hud/top_bar.rs`, `src/screens/planetary_view/hud/top_bar/resource_cards.rs`, `src/screens/planetary_view/hud/build_palette.rs`).
+  Implement the active-world and touch-control requirements together. Replace twin
+  permanent rails and resource plates with a bottleneck strip and one open
+  palette. Defer stable rates to INFO. Keep selected terrain, food or power
+  deficit, cost and Build or Cancel clear. Verify compact arrival and map taps
+  after closing.
+
+- [ ] **Factory decks** (`src/screens/planetary_view/factory_deck.rs`, `src/screens/planetary_view/hud/inspector_panel.rs`, `src/screens/planetary_view/hud/power_ops_panel.rs`, `src/screens/planetary_view/hud/inspector_panel/recipe_flow.rs`).
+  Drop repeated deck banners and graph frames. Keep depth and interrupted flow on
+  the factory. Expand recipe math only for the selected building beside power
+  controls. Check congestion, collapse and hostile-world recovery.
+
+- [ ] **Research and Seed Ship** (`src/screens/research_view.rs`, `src/screens/research_view/compact/node_info.rs`, `src/screens/seed_ship_view.rs`).
+  Use the existing progression task as acceptance criteria. Remove duplicate
+  sidebar boxes and defer completed node prose. Pair the next cost and
+  prerequisites or missing components with research or departure. Test locked
+  branch and ready ship.
+
+- [ ] **Solar map and shipping** (`src/screens/interplanetary_view/solar_map.rs`, `src/screens/interplanetary_view/planet_panel.rs`, `src/screens/interplanetary_view/shipping_panel.rs`, `src/screens/interplanetary_view/shipping_panel/order_editor.rs`, `src/screens/launch_view.rs`).
+  Keep Worlds and Shipping separate. Strip idle telemetry borders and close
+  freight history during launch. Place destination, hazards, cargo limits and
+  total departure cost by confirmation. Check compact route edit and blocked
+  launch.
+
+### P2
+
+- [ ] **Menu, guidance and completion** (`src/screens/main_menu.rs`, `src/screens/campaign_complete_view.rs`, `src/screens/records_view.rs`, `src/screens/planetary_view/hud/bottom_bar/help.rs`, `src/screens/toasts.rs`).
+  Remove layered notices and ledger surrounds. Move routine milestones to Records.
+  Keep New or Continue, active instruction or final colony choice prominent in its
+  phase. Test backup recovery and campaign completion.
+
 Reviewed 2026-11-16 against the current source and project plans. Agent-only work,
 ordered by priority: P1 fixes/reliability, then P2 improvements. Verification uses
 local builds and agent-driven input; investigation items are not confirmed bugs.
