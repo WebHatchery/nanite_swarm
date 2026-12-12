@@ -45,3 +45,11 @@ local builds and agent-driven input; investigation items are not confirmed bugs.
   research, ship construction, departure, freight, hostile arrival, completion, and save/reload.
   Check dense/large-number states, overlay cancellation, and picking at 1920x1080; fix
   reproduced defects and replace matching captures.
+
+## Desktop resolution
+
+- [ ] **P2 - Verify and fix the actual 1920x1080 client area.** Check the default
+  window with a fresh profile and no size overrides. The reference is 1280x720. Check for a capture override before changing startup behavior.
+  Correct any mismatch while preserving saved choices and smaller viewports.
+  Repeat the hidden capture for `settings` at 1920x1080, confirm the PNG
+  dimensions and check Settings, gameplay layout and pointer alignment.
